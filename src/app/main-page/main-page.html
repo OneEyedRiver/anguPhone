@@ -1,0 +1,93 @@
+<p>main-page works!</p>
+
+<table class="table-auto border-collapse border border-gray-600 w-full text-left">
+  <thead class="bg-gray-800 text-white">
+    <tr>
+      <th ><input type="checkbox" (change)="toggleSelectAll($event)"></th>
+      <th class="px-4 py-2 border border-gray-600">ID</th>
+      <th class="px-4 py-2 border border-gray-600">Brand Name</th>
+      <th class="px-4 py-2 border border-gray-600">Description</th>
+      <th class="px-4 py-2 border border-gray-600">Chipset</th>
+      <th class="px-4 py-2 border border-gray-600">RAM</th>
+      <th class="px-4 py-2 border border-gray-600">Battery</th>
+      <th class="px-4 py-2 border border-gray-600">Camera</th>
+      <th class="px-4 py-2 border border-gray-600">Display</th>
+      <th class="px-4 py-2 border border-gray-600">Price</th>
+      <th class="px-4 py-2 border border-gray-600">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let phone of phones; let i = index" class="bg-gray-700 hover:bg-gray-600">
+      <td class="px-6 py-4"><input type="checkbox"   [(ngModel)]="phone.selected" (change)="onSelectionChange()"></td>
+      <td class="px-4 py-2 border border-gray-600 text-white">{{ phone.id }}</td>
+      <td class="px-4 py-2 border border-gray-600 text-white">{{ phone.BrandName }}</td>
+      <td class="px-4 py-2 border border-gray-600 text-white">{{ phone.Desc }}</td>
+      <td class="px-4 py-2 border border-gray-600 text-white">{{ phone.Chipset }}</td>
+      <td class="px-4 py-2 border border-gray-600 text-white">{{ phone.Ram }}</td>
+      <td class="px-4 py-2 border border-gray-600 text-white">{{ phone.Battery }}</td>
+      <td class="px-4 py-2 border border-gray-600 text-white">{{ phone.Camera }}</td>
+      <td class="px-4 py-2 border border-gray-600 text-white">{{ phone.Display }}</td>
+      <td class="px-4 py-2 border border-gray-600 text-white">{{ phone.Price }}</td>
+       <td><button (click)="openEditModal(phone)" class="add-btn px-6 py-4 text-white">Edit</button></td>
+       <td><button (click)="selectPhone(phone)" class="add-btn px-6 py-4 text-white">View</button></td>
+    </tr>
+  </tbody>
+</table>
+
+
+<button 
+  class="px-6 py-2 bg-gradient-to-r from-pink-500 to-cyan-400 text-white rounded-xl font-bold tracking-wide hover:from-cyan-400 hover:to-pink-500 transition-all duration-300" 
+  (click)="openModal()">
+  Add New Phone
+</button>
+<!-- isEditMode ? updatePhone() : -->
+
+<!-- Modal -->
+<div *ngIf="isModalOpen" class="modal">
+  <div class="modal-content">
+    <h2>{{ isEditMode ? 'Edit Phone' : 'Add New Phone' }}</h2>
+    <form (ngSubmit)=" isEditMode ? updatePhones() :addPhones()">
+    
+  <!-- Brand Name -->
+  <label for="brandName">Brand Name</label>
+  <input id="brandName" [(ngModel)]="currentPhone.BrandName" name="brandName" required />
+
+  <!-- Description -->
+  <label for="desc">Description</label>
+  <input id="desc" [(ngModel)]="currentPhone.Desc" name="desc" />
+
+  <!-- Chipset -->
+  <label for="chipset">Chipset</label>
+  <input id="chipset" [(ngModel)]="currentPhone.Chipset" name="chipset" />
+
+  <!-- RAM -->
+  <label for="ram">RAM</label>
+  <input id="ram" [(ngModel)]="currentPhone.Ram" name="ram" />
+
+  <!-- Battery -->
+  <label for="battery">Battery</label>
+  <input id="battery" [(ngModel)]="currentPhone.Battery" name="battery" />
+
+  <!-- Camera -->
+  <label for="camera">Camera</label>
+  <input id="camera" [(ngModel)]="currentPhone.Camera" name="camera" />
+
+  <!-- Display -->
+  <label for="display">Display</label>
+  <input id="display" [(ngModel)]="currentPhone.Display" name="display" />
+
+  <!-- Price -->
+  <label for="price">Price</label>
+  <input id="price" [(ngModel)]="currentPhone.Price" name="price" />
+
+
+      <button type="submit" class="add-btn">{{ isEditMode ? 'Update' : 'Add' }}</button>
+      <button type="button" class="delete-btn" (click)="closeModal()">Cancel</button>
+      
+    </form>
+
+ </div>  
+  </div>  
+
+  <button *ngIf= "hasSelectedCustomers()"  (click)="deleteSelected()" class="delete-btn"  >Delete Selected </button>
+  <app-details [phone] = "currentPhone"></app-details>

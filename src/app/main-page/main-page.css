@@ -1,0 +1,202 @@
+/* General page styling */
+:host {
+  display: block;
+  background: linear-gradient(to bottom, #2c0a0a, #000000);
+  min-height: 100vh;
+  padding: 20px;
+  font-family: "Rockwell", "Georgia", serif;
+  color: #f1e3d3;
+}
+
+/* Title inside component text (p tag) */
+p {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ff2a2a;
+  text-align: center;
+  text-shadow: 2px 2px 0 #000, 4px 4px 0 #4d0000;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 25px;
+}
+
+thead {
+  background-color: #400000;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  border: 1px solid #660000;
+  padding: 10px;
+}
+
+tbody tr {
+  background-color: #1a0a0a;
+  transition: background 0.3s ease;
+}
+
+tbody tr:hover {
+  background-color: #660000;
+}
+
+/* Buttons */
+.add-btn {
+  background: linear-gradient(to right, #b30000, #660000);
+  border: 2px solid #330000;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.add-btn:hover {
+  background: linear-gradient(to right, #ff2a2a, #990000);
+  transform: scale(1.05);
+}
+
+/* Delete button */
+.delete-btn {
+  background: linear-gradient(to right, #000, #330000);
+  color: #ffcccc;
+  border: 2px solid #660000;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: linear-gradient(to right, #660000, #000);
+  transform: scale(1.05);
+}
+
+/* Modal background */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(26, 10, 10, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+/* Modal content */
+.modal-content {
+  background: #1a0a0a;
+  padding: 25px;
+  border: 3px solid #660000;
+  border-radius: 10px;
+  width: 400px;
+  color: #f1e3d3;
+  box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.9);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content h2 {
+  text-align: center;
+  color: #ff2a2a;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 0 #000;
+}
+
+/* Inputs */
+.modal-content input {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0 15px 0;
+  border: 2px solid #660000;
+  border-radius: 4px;
+  background: #2c0a0a;
+  color: #f1e3d3;
+}
+
+.modal-content label {
+  font-weight: bold;
+  margin-top: 5px;
+  display: block;
+}
+/* Overlay background when details are open */
+.details-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 0, 0, 0.85); /* dark red tint backdrop */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999; /* ensures it’s on top of table */
+}
+
+/* Phone Details Card */
+.details-container {
+  background: #1a0a0a;
+  border: 3px solid #660000;
+  border-radius: 12px;
+  padding: 20px 30px;
+  color: #f1e3d3;
+  box-shadow: 6px 6px 25px rgba(0, 0, 0, 0.9);
+  width: 500px;
+  max-width: 90%;
+  text-align: left;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Title */
+.details-container h3 {
+  font-size: 1.5rem;
+  color: #ff2a2a;
+  text-align: center;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0 #000, 4px 4px 0 #4d0000;
+}
+
+/* Paragraphs */
+.details-container p {
+  font-size: 1rem;
+  margin: 8px 0;
+  padding: 6px;
+  background: #2c0a0a;
+  border-left: 4px solid #990000;
+  border-radius: 4px;
+}
+
+/* Labels */
+.details-container strong {
+  color: #ffcccc;
+  text-shadow: 1px 1px 0 #000;
+  font-weight: bold;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
